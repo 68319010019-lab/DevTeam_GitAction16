@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมัครวิ่ง - ระบบรับสมัครงานวิ่ง</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>ระบบรับสมัครงานวิ่ง</h1>
+    <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="register.html" class="active">สมัครวิ่ง</a>
+    <a href="list.html">รายชื่อผู้สมัคร</a>
+    <a href="summary.html">สรุปผล</a>
+    <a href="members.html">จัดการสมาชิก</a>
+  </nav>
+
+  <main class="container">
+    <div class="card" style="max-width: 600px; margin: 0 auto;">
+      <h2 class="card-title">แบบฟอร์มสมัครวิ่ง</h2>
+      <p class="subtitle">กรอกข้อมูลให้ครบถ้วนเพื่อลงทะเบียนเข้าร่วมกิจกรรม</p>
+
+      <div id="successAlert" class="alert-success">
+        บันทึกข้อมูลการสมัครเรียบร้อยแล้ว!
+      </div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="fullname">ชื่อ - นามสกุล</label>
+          <input type="text" id="fullname" required placeholder="เช่น นายสมชาย ใจดี">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">เบอร์โทรศัพท์</label>
+          <input type="tel" id="phone" required placeholder="เช่น 0812345678">
+        </div>
+
+        <div class="form-group">
+          <label for="distance">ระยะทางที่สมัคร</label>
+          <select id="distance" required>
+            <option value="">-- เลือกระยะทาง --</option>
+            <option value="3">3 กิโลเมตร (เดิน-วิ่ง เพื่อสุขภาพ)</option>
+            <option value="5">5 กิโลเมตร (Fun Run)</option>
+            <option value="10">10 กิโลเมตร (Mini Marathon)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="shirtSize">ไซส์เสื้อ</label>
+          <select id="shirtSize" required>
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="2XL">2XL</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">ยืนยันการสมัคร</button>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'running_applicants';
+
+    // สร้างข้อมูลตัวอย่างเริ่มต้นหากยังไม่มีในเครื่อง (ตรงกับภาพที่ 2: 5 กม. 4 คน, 10 กม. 3 คน)
+    function initDefaultData() {
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        const defaults = [
+          { id: 1, fullname: 'นายสมชาย ใจดี', phone: '081-111-1111', distance: '5', shirtSize: 'L', createdAt: '19/07/2026 23:43' },
+          { id: 2, fullname: 'นางสาวสมหญิง รักวิ่ง', phone: '081-222-2222', distance: '5', shirtSize: 'M', createdAt: '19/07/2026 23:43' },
+          { id: 3, fullname: 'นายวีระพล มุ่งมั่น', phone: '081-333-3333', distance: '5', shirtSize: 'XL', createdAt: '19/07/2026 23:43' },
+          { id: 4, fullname: 'นางสาวนภา แสงดาว', phone: '081-444-4444', distance: '5', shirtSize: 'S', createdAt: '19/07/2026 23:43' },
+          { id: 5, fullname: 'นายกิตติพงศ์ ทรงพลัง', phone: '082-555-5555', distance: '10', shirtSize: 'L', createdAt: '19/07/2026 23:43' },
+          { id: 6, fullname: 'นายธนากร แข็งแรง', phone: '082-666-6666', distance: '10', shirtSize: 'M', createdAt: '19/07/2026 23:43' },
+          { id: 7, fullname: 'นางสาวปิยะดา ว่องไว', phone: '082-777-7777', distance: '10', shirtSize: 'S', createdAt: '19/07/2026 23:43' }
+        ];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
+      }
+    }
+
+    initDefaultData();
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const applicants = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString('th-TH') + ' ' +
+                            now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+
+      const newApplicant = {
+        id: Date.now(),
+        fullname: document.getElementById('fullname').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        distance: document.getElementById('distance').value,
+        shirtSize: document.getElementById('shirtSize').value,
+        createdAt: formattedDate
+      };
+
+      applicants.push(newApplicant);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(applicants));
+      localStorage.setItem('running_last_update', formattedDate);
+
+      this.reset();
+      const alertBox = document.getElementById('successAlert');
+      alertBox.style.display = 'block';
+      setTimeout(() => alertBox.style.display = 'none', 3000);
+    });
+  </script>
+</body>
+</html>
