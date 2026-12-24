@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายชื่อผู้สมัคร - ระบบรับสมัครงานวิ่ง</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>ระบบรับสมัครงานวิ่ง</h1>
+    <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="register.html">สมัครวิ่ง</a>
+    <a href="list.html" class="active">รายชื่อผู้สมัคร</a>
+    <a href="summary.html">สรุปผล</a>
+    <a href="members.html">จัดการสมาชิก</a>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2 class="card-title">รายชื่อผู้สมัครทั้งหมด</h2>
+      <p class="subtitle">ค้นหาและตรวจสอบข้อมูลผู้สมัครวิ่ง</p>
+
+      <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+        <input type="text" id="searchInput" placeholder="ค้นหาชื่อ หรือ เบอร์โทร..."
+               style="flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; min-width: 200px;">
+        <select id="filterDistance" style="padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px;">
+          <option value="all">ทุกระยะทาง</option>
+          <option value="3">3 กิโลเมตร</option>
+          <option value="5">5 กิโลเมตร</option>
+          <option value="10">10 กิโลเมตร</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ลำดับ</th>
+              <th>ชื่อ - นามสกุล</th>
+              <th>เบอร์โทรศัพท์</th>
+              <th>ระยะทาง</th>
+              <th>ไซส์เสื้อ</th>
+              <th>วันที่สมัคร</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="applicantTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'running_applicants';
+
+    function renderTable() {
+      const applicants = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const filter = document.getElementById('filterDistance').value;
+      const tbody = document.getElementById('applicantTable');
+
+      const filtered = applicants.filter(item => {
+        const matchText = item.fullname.toLowerCase().includes(search) || item.phone.includes(search);
+        const matchDist = filter === 'all' || String(item.distance) === filter;
+        return matchText && matchDist;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#6b7280; padding:24px;">ไม่พบข้อมูลผู้สมัคร</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${item.fullname}</td>
+          <td>${item.phone}</td>
+          <td>${item.distance} กิโลเมตร</td>
+          <td>${item.shirtSize}</td>
+          <td>${item.createdAt || '-'}</td>
+          <td>
+            <button class="btn btn-danger" onclick="deleteApplicant(${item.id})">ลบ</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function deleteApplicant(id) {
+      if (!confirm('ต้องการลบรายชื่อผู้สมัครนี้ใช่หรือไม่?')) return;
+      let applicants = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      applicants = applicants.filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(applicants));
+
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString('th-TH') + ' ' +
+                            now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      localStorage.setItem('running_last_update', formattedDate);
+      renderTable();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('filterDistance').addEventListener('change', renderTable);
+    renderTable();
+  </script>
+</body>
+</html>
