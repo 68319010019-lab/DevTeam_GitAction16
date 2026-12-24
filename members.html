@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการสมาชิก - ระบบรับสมัครงานวิ่ง</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>ระบบรับสมัครงานวิ่ง</h1>
+    <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="register.html">สมัครวิ่ง</a>
+    <a href="list.html">รายชื่อผู้สมัคร</a>
+    <a href="summary.html">สรุปผล</a>
+    <a href="members.html" class="active">จัดการสมาชิก</a>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2 class="card-title">จัดการสมาชิกและข้อมูลระบบ</h2>
+      <p class="subtitle">จัดการข้อมูลผู้สมัครทั้งหมดในระบบ (รองรับการรีเซ็ตข้อมูลทดสอบ)</p>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
+        <button class="btn btn-secondary" onclick="loadSampleData()">โหลดข้อมูลตัวอย่าง (7 คน)</button>
+        <button class="btn btn-danger" onclick="clearAllData()">ล้างรายชื่อผู้สมัครทั้งหมด</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>รหัส</th>
+              <th>ชื่อ - นามสกุล</th>
+              <th>ระยะทาง</th>
+              <th>ไซส์เสื้อ</th>
+              <th>เบอร์โทร</th>
+            </tr>
+          </thead>
+          <tbody id="memberTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'running_applicants';
+
+    function renderMembers() {
+      const applicants = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      const tbody = document.getElementById('memberTable');
+
+      if (applicants.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6b7280; padding:24px;">ยังไม่มีข้อมูลสมาชิกในระบบ</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = applicants.map((item, i) => `
+        <tr>
+          <td>#${String(i + 1).padStart(3, '0')}</td>
+          <td>${item.fullname}</td>
+          <td>${item.distance} กม.</td>
+          <td>${item.shirtSize}</td>
+          <td>${item.phone}</td>
+        </tr>
+      `).join('');
+    }
+
+    function loadSampleData() {
+      const defaults = [
+        { id: 1, fullname: 'นายสมชาย ใจดี', phone: '081-111-1111', distance: '5', shirtSize: 'L', createdAt: '19/07/2026 23:43' },
+        { id: 2, fullname: 'นางสาวสมหญิง รักวิ่ง', phone: '081-222-2222', distance: '5', shirtSize: 'M', createdAt: '19/07/2026 23:43' },
+        { id: 3, fullname: 'นายวีระพล มุ่งมั่น', phone: '081-333-3333', distance: '5', shirtSize: 'XL', createdAt: '19/07/2026 23:43' },
+        { id: 4, fullname: 'นางสาวนภา แสงดาว', phone: '081-444-4444', distance: '5', shirtSize: 'S', createdAt: '19/07/2026 23:43' },
+        { id: 5, fullname: 'นายกิตติพงศ์ ทรงพลัง', phone: '082-555-5555', distance: '10', shirtSize: 'L', createdAt: '19/07/2026 23:43' },
+        { id: 6, fullname: 'นายธนากร แข็งแรง', phone: '082-666-6666', distance: '10', shirtSize: 'M', createdAt: '19/07/2026 23:43' },
+        { id: 7, fullname: 'นางสาวปิยะดา ว่องไว', phone: '082-777-7777', distance: '10', shirtSize: 'S', createdAt: '19/07/2026 23:43' }
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
+      updateTimestamp();
+      renderMembers();
+      alert('โหลดข้อมูลตัวอย่าง 7 รายชื่อเรียบร้อยแล้ว');
+    }
+
+    function clearAllData() {
+      if (!confirm('ยืนยันที่จะล้างข้อมูลผู้สมัครทั้งหมดใช่หรือไม่?')) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+      updateTimestamp();
+      renderMembers();
+    }
+
+    function updateTimestamp() {
+      const now = new Date();
+      localStorage.setItem('running_last_update',
+        now.toLocaleDateString('th-TH') + ' ' +
+        now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+      );
+    }
+
+    renderMembers();
+  </script>
+</body>
+</html>
