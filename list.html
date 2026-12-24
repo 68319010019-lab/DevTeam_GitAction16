@@ -4,7 +4,206 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>รายชื่อผู้สมัคร - ระบบรับสมัครงานวิ่ง</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Thai', 'Leelawadee UI', 'Tahoma', sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #222222;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ส่วนหัวสีเหลืองทองตามภาพตัวอย่าง */
+    .header {
+      background: #ba8100;
+      color: #000000;
+      text-align: center;
+      padding: 36px 20px 30px;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #1a1a1a;
+    }
+
+    /* แถบเมนูพื้นสีขาว จัดกึ่งกลาง */
+    .navbar {
+      background: #ffffff;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 14px 20px;
+      border: none;
+      border-bottom: 1px solid #d9e6e6;
+      border-radius: 0;
+      box-shadow: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 36px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #666666;
+      font-size: 0.95rem;
+      font-weight: 400;
+      padding: 4px 6px;
+      border: none;
+      border-radius: 0;
+      transition: color 0.2s ease;
+    }
+
+    .navbar a:hover {
+      color: #ba8100;
+      background: none;
+    }
+
+    .navbar a.active {
+      color: #111111;
+      font-weight: 500;
+      background: none;
+    }
+
+    /* พื้นที่เนื้อหาและการ์ด */
+    .container {
+      max-width: 1000px;
+      margin: 30px auto 40px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 28px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666666;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    /* ช่องค้นหาและตัวกรองระยะทาง */
+    #searchInput,
+    #filterDistance {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #222222;
+      background-color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #searchInput:focus,
+    #filterDistance:focus {
+      outline: none;
+      border-color: #ba8100 !important;
+      box-shadow: 0 0 0 3px rgba(186, 129, 0, 0.15);
+    }
+
+    /* ตารางรายชื่อผู้สมัคร */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background-color: #f9fafb;
+      color: #374151;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    tbody tr:hover {
+      background-color: #fdf8ec;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ปุ่มลบ */
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-danger {
+      background-color: #dc2626;
+      color: #ffffff;
+      padding: 6px 12px;
+    }
+
+    .btn-danger:hover {
+      background-color: #b91c1c;
+      opacity: 1;
+      transform: none;
+    }
+
+    /* รองรับหน้าจอมือถือ */
+    @media (max-width: 600px) {
+      .header { padding: 28px 16px 24px; }
+      .header h1 { font-size: 1.6rem; }
+      .navbar { gap: 8px 20px; padding: 12px; }
+      .card { padding: 20px 14px; }
+      th, td { padding: 10px 10px; font-size: 0.88rem; }
+    }
+  </style>
 </head>
 <body>
 

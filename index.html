@@ -4,7 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title> ระบบรับสมัครงานวิ่ง</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Thai', 'Leelawadee UI', 'Tahoma', sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #111111;
+    }
+
+    .header {
+      background: #ba8100;
+      color: #000000;
+      text-align: center;
+      padding: 36px 20px 30px;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: #1a1a1a;
+    }
+
+    .navbar {
+      background: #ffffff;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 14px 20px;
+      border: none;
+      border-bottom: 1px solid #d9e6e6;
+      border-radius: 0;
+      box-shadow: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 36px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #666666;
+      font-size: 0.95rem;
+      font-weight: 400;
+      padding: 4px 6px;
+      border: none;
+      border-radius: 0;
+      transition: color 0.2s;
+    }
+
+    .navbar a:hover {
+      color: #ba8100;
+      background: none;
+    }
+
+    .navbar a.active {
+      color: #111111;
+      font-weight: 500;
+      background: none;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 28px 16px 24px; }
+      .header h1 { font-size: 1.6rem; }
+      .navbar { gap: 8px 20px; padding: 12px; }
+    }
+  </style>
 </head>
 <body>
 
