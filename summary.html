@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สรุปผล - ระบบรับสมัครงานวิ่ง</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>ระบบรับสมัครงานวิ่ง</h1>
+    <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี</p>
+  </header>
+
+  <nav class="navbar">
+    <a href="register.html">สมัครวิ่ง</a>
+    <a href="list.html">รายชื่อผู้สมัคร</a>
+    <a href="summary.html" class="active">สรุปผล</a>
+    <a href="members.html">จัดการสมาชิก</a>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2 class="card-title" style="color: #1e3a8a;">ระบบสรุปสถิติการสมัครงานวิ่ง</h2>
+      <p class="subtitle">อัปเดตข้อมูลล่าสุด: <span id="lastUpdate">-</span></p>
+
+      <div class="stats-grid">
+        <div class="stat-box blue">
+          <div class="stat-label">ผู้สมัครทั้งหมด</div>
+          <div class="stat-number" id="totalCount">0</div>
+          <div class="stat-unit">รายชื่อ</div>
+          <div class="stat-line"></div>
+        </div>
+
+        <div class="stat-box green">
+          <div class="stat-label">3 กิโลเมตร</div>
+          <div class="stat-number" id="count3k">0</div>
+          <div class="stat-unit">คน</div>
+          <div class="stat-line"></div>
+        </div>
+
+        <div class="stat-box orange">
+          <div class="stat-label">5 กิโลเมตร</div>
+          <div class="stat-number" id="count5k">0</div>
+          <div class="stat-unit">คน</div>
+          <div class="stat-line"></div>
+        </div>
+
+        <div class="stat-box red">
+          <div class="stat-label">10 กิโลเมตร</div>
+          <div class="stat-number" id="count10k">0</div>
+          <div class="stat-unit">คน</div>
+          <div class="stat-line"></div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 28px;">
+        <button class="btn btn-secondary" onclick="loadSummary()">รีเฟรชข้อมูล</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'running_applicants';
+
+    function loadSummary() {
+      const applicants = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      const total = applicants.length;
+      const c3 = applicants.filter(a => String(a.distance) === '3').length;
+      const c5 = applicants.filter(a => String(a.distance) === '5').length;
+      const c10 = applicants.filter(a => String(a.distance) === '10').length;
+
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('count3k').textContent = c3;
+      document.getElementById('count5k').textContent = c5;
+      document.getElementById('count10k').textContent = c10;
+
+      const lastUpdate = localStorage.getItem('running_last_update');
+      if (lastUpdate) {
+        document.getElementById('lastUpdate').textContent = lastUpdate;
+      } else {
+        const now = new Date();
+        document.getElementById('lastUpdate').textContent =
+          now.toLocaleDateString('th-TH') + ' ' +
+          now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      }
+    }
+
+    loadSummary();
+  </script>
+</body>
+</html>
